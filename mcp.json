@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "svg-gate": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/voni1004-png/svg-gate-mcp.git",
+        "svg-gate-mcp"
+      ],
+      "env": {
+        "SVG_GATE_ALLOWED_DIRS": "."
+      }
+    }
+  }
+}

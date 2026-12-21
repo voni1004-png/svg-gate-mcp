@@ -1,0 +1,40 @@
+# svg-gate-mcp
+
+> MCP server and CLI that audits SVG and icon assets for security (scripts, event handlers, javascript: URIs, foreignObject, external references, XXE), structure (viewBox, duplicate ids, broken references), accessibility and WCAG 2.1 contrast, checks icon-set consistency, and optimizes SVGs safely.
+
+## Install / Run
+- MCP (stdio), from GitHub: `uvx --from git+https://github.com/voni1004-png/svg-gate-mcp.git svg-gate-mcp`
+- CLI: `uvx --from git+https://github.com/voni1004-png/svg-gate-mcp.git svg-gate audit icons/home.svg --json`
+- Runtime: Python >= 3.10, dependency: mcp SDK only. No system binaries. Input: .svg (optionally gzip .svgz with allow_svgz=true).
+
+## When an agent should call it
+- Before trusting or inlining an SVG from a generator, download or user upload: `svg_audit` instead of reading the SVG source.
+- To learn what an SVG contains without loading it: `svg_inspect`.
+- To shrink SVGs or strip editor metadata without breaking references: `svg_optimize_safe` (dry run first).
+- To check accessible names and color contrast: `svg_check_a11y_contrast`.
+- To verify an icon folder is consistent (viewBox, stroke width, currentColor, id collisions): `svg_batch_consistency`.
+
+## Recommended loop
+`svg_inspect` -> `svg_audit` -> `svg_optimize_safe(dry_run=true)` -> `svg_optimize_safe(dry_run=false, output_path=...)` -> `svg_check_a11y_contrast` -> `svg_batch_consistency` -> `svg_audit`.
+
+## MCP Tools (5)
+1. `svg_inspect(path, allow_svgz=false, verbose=false, max_issues=null)`: size, viewBox/width/height, element counts, path complexity, palette, fonts, references, namespaces, ids.
+2. `svg_audit(path, allow_data_image=true, allow_external_refs=false, allow_svgz=false, max_path_commands=500, strict=false, verbose=false, max_issues=null)`: security + structure findings.
+3. `svg_optimize_safe(path, output_path=null, precision=2, strip_metadata=true, preserve_license_comments=true, remove_unused_defs=true, remove_empty_groups=true, strip_unsafe=false, dry_run=true, allow_overwrite=false, allow_svgz=false, verbose=false, max_issues=null)`.
+4. `svg_check_a11y_contrast(path, background="#ffffff", current_color=null, level="AA"|"AAA", decorative=null, detect_canvas_bg=true, strict=false, allow_svgz=false, verbose=false, max_issues=null)`.
+5. `svg_batch_consistency(directory, recursive=true, expected_viewbox=null, expected_stroke_width=null, require_current_color=false, max_files=500, strict=false, verbose=false, max_issues=null)`.
+
+## Response envelope
+`schema_version`, `ok`, `tool`, `status` (PASS/WARN/FAIL), `summary` {headline, counts}, `issues[]` {code, severity, location{file,element,attribute}, message, fix_hint}, `data`, `next_action`, `truncated`. Lists capped at 20 by default (200 with `verbose=true`).
+
+## Codes
+- Security blocks: `SVG_S001` outside allowed dirs or `~`, `SVG_S002` traversal/UNC/URL/colon/control chars, `SVG_S003` symlink/junction, `SVG_S004` reserved names, `SVG_S005` size cap, `SVG_S006` overwrite blocked, `SVG_S007` DOCTYPE/ENTITY (XXE), `SVG_S008` depth/element/attribute limits, `SVG_S009` unsupported extension or SVGZ not enabled.
+- Input: `SVG_E001` missing file, `SVG_E002` encoding, `SVG_E003` malformed XML, `SVG_E004` root not svg, `SVG_E005` bad option, `SVG_E006` integrity check failed, `SVG_E999` internal.
+- Active content: `SVG_X001` script, `SVG_X002` on* handler, `SVG_X003` dangerous URI, `SVG_X004` foreignObject/HTML embed, `SVG_X005` external reference, `SVG_X006` xml:base, `SVG_X007` SMIL href/on* animation, `SVG_X008` dangerous CSS, `SVG_X009` embedded raster data URI (info), `SVG_X010` processing instruction.
+- Structure: `SVG_M001` viewBox, `SVG_M002` duplicate id, `SVG_M003` broken reference, `SVG_M004` unused defs, `SVG_M005` empty group, `SVG_M006` sizing/aspect ratio, `SVG_M007` editor metadata or complex path, `SVG_M008` text/font dependence.
+- Accessibility: `SVG_A001` missing accessible name, `SVG_A002` role/aria-hidden issues, `SVG_A003` broken aria-labelledby, `SVG_A004` decorative not hidden / empty title, `SVG_A005` normal text contrast, `SVG_A006` large text contrast, `SVG_A007` graphic contrast, `SVG_A008` not evaluable (info).
+- Batch: `SVG_B001` viewBox, `SVG_B002` stroke-width, `SVG_B003` linecap/linejoin, `SVG_B004` currentColor policy, `SVG_B005` cross-file id collision, `SVG_B006` mixed styles, `SVG_B007` no files.
+- Optimize: `SVG_O001` written, `SVG_O002` dry run, `SVG_O003` unsafe kept, `SVG_O004` unsafe stripped, `SVG_O005` cleanup skipped because of CSS.
+
+## Docs
+- [README.md](README.md), [README.ko.md](README.ko.md), [skills/svg-gate/SKILL.md](skills/svg-gate/SKILL.md), [server.json](server.json)

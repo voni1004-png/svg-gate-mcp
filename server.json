@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.voni1004-png/svg-gate-mcp",
+  "title": "svg-gate MCP",
+  "description": "SVG/icon gate for AI agents: audit SVG security (XSS, XXE, external refs), structure, accessibility and WCAG contrast, check icon-set consistency, and optimize SVGs safely.",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/voni1004-png/svg-gate-mcp",
+  "repository": {
+    "url": "https://github.com/voni1004-png/svg-gate-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "svg-gate-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SVG_GATE_ALLOWED_DIRS",
+          "description": "Optional OS-separated allow-list of folders the server may read or write (defaults to current working directory).",
+          "isRequired": false
+        },
+        {
+          "name": "SVG_GATE_MAX_FILE_BYTES",
+          "description": "Optional size cap for SVG files in bytes (default 5242880).",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}
