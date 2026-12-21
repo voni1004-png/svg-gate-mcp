@@ -1,6 +1,8 @@
 <!-- mcp-name: io.github.voni1004-png/svg-gate-mcp -->
 # svg-gate-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-voni1004-png-svg-gate-mcp-eca74a11/badge.svg)](https://www.tensorblock.co/mcp/servers/github-voni1004-png-svg-gate-mcp-eca74a11)
+
 [![svg-gate-mcp on Glama](https://glama.ai/mcp/servers/voni1004-png/svg-gate-mcp/badges/score.svg)](https://glama.ai/mcp/servers/voni1004-png/svg-gate-mcp)
 
 **SVG and icon asset gate for AI agents.** Audit SVG files for security problems (scripts, event handlers, `javascript:` URIs, `foreignObject`, external references, XXE/DOCTYPE), structural defects (missing `viewBox`, duplicate ids, broken `url(#id)` references, unused `defs`, empty groups, editor leftovers), accessibility names and WCAG 2.1 color contrast, check icon-set consistency across a folder, and optimize SVGs safely and deterministically.
