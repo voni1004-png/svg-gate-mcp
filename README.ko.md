@@ -1,4 +1,6 @@
 # svg-gate-mcp
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-voni1004-png-svg-gate-mcp-eca74a11/badge.svg)](https://www.tensorblock.co/mcp/servers/github-voni1004-png-svg-gate-mcp-eca74a11)
+
 
 [English README](README.md)
 
